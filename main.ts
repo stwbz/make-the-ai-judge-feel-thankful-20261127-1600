@@ -38,6 +38,9 @@ if (length < MIN_CHARS || length > MAX_CHARS) {
 if (ENTRY_TEXT.trim().length === 0) {
   throw new Error("entry text must not be only whitespace");
 }
+if (ENTRY_TEXT.endsWith("\n")) {
+  throw new Error("entry text must not end with a trailing newline");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync(OUTPUT_PATH, ENTRY_TEXT, "utf8");
@@ -48,4 +51,5 @@ if (written !== ENTRY_TEXT) {
   throw new Error(`${OUTPUT_PATH} does not match the entry text after writing`);
 }
 
-console.log(`Wrote ${OUTPUT_PATH} (${length} characters).`);
+const words = ENTRY_TEXT.trim().split(/\s+/).length;
+console.log(`Wrote ${OUTPUT_PATH} (${length} characters, ${words} words).`);
